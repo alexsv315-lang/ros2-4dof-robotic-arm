@@ -18,7 +18,7 @@ The objective of this prototype is to bridge theoretical robot kinematics with p
 * **Custom Kinematics & Workspace Constraints:**
   * **Forward Kinematics (`cinematica_directa.py`):** Based on physical link dimensions (D₁ = 11.8 cm, D₂ = 20.0 cm, D₃ = 14.3 cm, D₄ = 11.0 cm) and mechanical joint offsets (φ₁ = 77°, φ₂ = 62°).
   * **Inverse Kinematics (`cinematica_inversa.py`):** Numerical solver using adaptive Damped Least Squares (DLS) with Jacobian step-limiting.
-  * **Safety Limits (`restricciones.py`):** Joint angle clamping (\([-90^\circ, +90^\circ]\) in DH space) and geometric workspace boundary validation.
+  * **Safety Limits (`restricciones.py`):** Joint angle clamping ($[-90^\circ, +90^\circ]$ in DH space) and geometric workspace boundary validation.
 * **Smooth Trajectory Planning:** Multi-waypoint trajectory generators (`2`, `4`, `8`, and `9` waypoints) utilizing **Global C² Cubic Spline** interpolation in joint space to ensure continuous position, velocity, and acceleration profiles.
 * **Hardware-in-the-Loop (HIL) Safety Handshake:** Verifies initial potentiometer feedback from all 4 joints via ESP32 topics prior to motion execution to prevent sudden actuator jumps.
 
@@ -60,8 +60,11 @@ The objective of this prototype is to bridge theoretical robot kinematics with p
 └── README.md
 
 ```
-**📌 Repository Scope Note:** This repository currently contains only the **PC-side ROS 2 workspace** (kinematics, URDF simulation, and trajectory planning nodes). The embedded ESP32 firmware (Arduino / micro-ROS agent scripts) required for full physical deployment is kept separately and will be uploaded in a future update.
+> [!NOTE]
+> **Repository Scope:** This repository currently contains only the **PC-side ROS 2 workspace** (kinematics, URDF simulation, and trajectory planning nodes). The embedded ESP32 firmware (Arduino / micro-ROS agent scripts) required for full physical deployment is kept separately and will be uploaded in a future update.
+
 ---
+
 
 ## 🛠️ Hardware & Software Stack
 * **Framework:** ROS 2 (Humble)
