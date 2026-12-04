@@ -58,8 +58,9 @@ The objective of this prototype is to bridge theoretical robot kinematics with p
 ├── docs/                           # Media captures and demo animations
 ├── .gitignore
 └── README.md
-```
 
+```
+**📌 Repository Scope Note:** This repository currently contains only the **PC-side ROS 2 workspace** (kinematics, URDF simulation, and trajectory planning nodes). The embedded ESP32 firmware (Arduino / micro-ROS agent scripts) required for full physical deployment is kept separately and will be uploaded in a future update.
 ---
 
 ## 🛠️ Hardware & Software Stack
@@ -123,6 +124,7 @@ During simulated trajectory validation across 8 spatial waypoints (including coo
 * Integrate magnetic rotary encoders on each joint for closed-loop PID/computed-torque control.
 * Migrate motion planning to MoveIt 2 for collision-aware 3D workspace path planning.
 * Conduct formal ISO 9283 repeatability and path-accuracy experiments on the physical prototype.
+* **Embedded Firmware Release:** Upload and document the ESP32 firmware (Arduino / micro-ROS nodes) to provide a complete end-to-end deployment package.
 
 ---
 
