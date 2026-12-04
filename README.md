@@ -4,7 +4,7 @@ A ROS 2 (`ament_python`) package for modeling, simulating, and controlling a 4-D
 
 | RViz2 Kinematic Simulation | Physical 4-DOF Prototype |
 | :---: | :---: |
-| ![RViz2 Simulation](docs/rviz_simulation.png) | ![Physical Prototype](docs/physical_prototype.jpg) |
+| ![RViz2 Simulation](docs/rviz_simulation.png) | ![Physical Prototype](docs/physical_prototype.jpeg) |
 | *Custom URDF & C² trajectory planning in RViz2* | *Hardware implementation with ESP32 & servo actuators* |
 
 ---
