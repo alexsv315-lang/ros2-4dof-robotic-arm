@@ -2,10 +2,13 @@
 
 A ROS 2 (`ament_python`) package for modeling, simulating, and controlling a 4-DOF robotic arm with a gripper end-effector. This project integrates analytical Denavit-Hartenberg (DH) forward kinematics, numerical Damped Least Squares (DLS) inverse kinematics, C² global cubic spline trajectory planning in RViz2, and Hardware-in-the-Loop (HIL) interfacing with an ESP32 microcontroller.
 
-![RViz2 Simulation](docs/simulation_9pts.gif)
-*(Note: Replace with your RViz2 screenshot or GIF stored in `docs/`)*
+| RViz2 Kinematic Simulation | Physical 4-DOF Prototype |
+| :---: | :---: |
+| ![RViz2 Simulation](docs/rviz_simulation.png) | ![Physical Prototype](docs/physical_prototype.jpg) |
+| *Custom URDF & C² trajectory planning in RViz2* | *Hardware implementation with ESP32 & servo actuators* |
 
 ---
+
 
 ## 🎯 Project Overview & Motivation
 The objective of this prototype is to bridge theoretical robot kinematics with practical embedded control. Rather than relying solely on pre-built motion planners, the kinematic solvers, workspace limits, and trajectory interpolations were implemented from scratch in Python to validate mathematical models in simulation before deploying commands to physical servo actuators.
@@ -74,7 +77,7 @@ The objective of this prototype is to bridge theoretical robot kinematics with p
 ```bash
 # Navigate to your ROS 2 workspace src folder
 cd ~/ros2_ws/src
-git clone https://github.com
+git clone https://github.com/alexsv315-lang/ros2-4dof-robotic-arm.git
 
 # Build the package
 cd ~/ros2_ws
@@ -120,3 +123,11 @@ During simulated trajectory validation across 8 spatial waypoints (including coo
 * Integrate magnetic rotary encoders on each joint for closed-loop PID/computed-torque control.
 * Migrate motion planning to MoveIt 2 for collision-aware 3D workspace path planning.
 * Conduct formal ISO 9283 repeatability and path-accuracy experiments on the physical prototype.
+
+---
+
+## 🙏 Acknowledgments & Design Attribution
+* **Mechanical CAD / 3D Printed Chassis:** The physical 3D-printed structure and mechanical assembly design were adapted from the open-source *"3D Printed Robot Arm Assembly"* project:
+  * **Assembly Video Tutorial:** [3D Printed Robot Arm Assembly (YouTube)](https://www.youtube.com/watch?v=CHV36hu9z3E)
+  * **3D Printable STL Files:** [Robotic Arm with Servo & Arduino (MakerWorld)](https://makerworld.com/en/models/1134925-robotic-arm-with-servo-arduino#profileId-1135927)
+* **Author's Engineering Contributions:** While the mechanical chassis uses the referenced open-source 3D design, all software, mathematical modeling, and embedded integration in this repository were developed independently—including the custom URDF description, Denavit-Hartenberg forward kinematics, Damped Least Squares (DLS) inverse kinematics solver, C² global cubic spline trajectory planning in ROS 2, and ESP32 Hardware-in-the-Loop (HIL) control architecture.
